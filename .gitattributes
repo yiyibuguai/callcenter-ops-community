@@ -1,0 +1,2 @@
+* text=auto eol=lf
+docs/downloads/*.txt -text whitespace=cr-at-eol

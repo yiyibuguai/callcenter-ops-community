@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>快速体检｜呼叫中心交付评审台</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="trial.css">
+<script src="settings.js" defer></script>
+<script src="trial.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#assessment">跳至快速体检</a>
+<header><span>呼叫中心交付评审台</span><a href="#privacy">隐私与使用范围</a></header>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <p class="eyebrow">企业自营与 BPO</p>
+    <h1 id="title">呼叫中心快速体检</h1>
+    <p>用四个问题检查一个队列或活动的评审准备度，找出下一步该核对的资料和风险。可直接自评，也可以先看合成示例。</p>
+    <button class="secondary" id="example" type="button">查看合成示例</button>
+  </section>
+  <section class="panel" id="assessment" tabindex="-1" aria-labelledby="assessment-title">
+    <h2 id="assessment-title">检查评审准备度</h2>
+    <form id="trial">
+      <div class="context">
+        <label>评审角色<select name="role"><option value="enterprise">企业自营</option><option value="buyer">BPO 甲方</option><option value="provider">BPO 乙方</option></select></label>
+        <label>业务渠道<select name="channel"><option value="inbound">语音呼入</option><option value="outbound">语音呼出</option><option value="online">线上服务</option></select></label>
+      </div>
+      <p class="hint" id="role-hint" aria-live="polite"></p>
+      <p id="answer-status" class="hint" role="status"></p>
+      <div id="questions"></div>
+      <div class="actions">
+        <button type="submit">查看自评结果</button>
+        <button class="secondary" id="clear" type="button">清空答案</button>
+        <button class="secondary" id="undo" type="button" hidden>撤销清空</button>
+      </div>
+    </form>
+  </section>
+  <section class="panel" id="result" tabindex="-1" aria-labelledby="result-title" hidden>
+    <h2 id="result-title"></h2>
+    <p id="summary"></p>
+    <p class="hint">准备度提示依据自评或合成答案。正式合同验收需在完整工作台独立核对合同条款、分母、原单及风险。</p>
+    <div class="next-action">
+      <p id="priority"></p>
+      <p id="assignment"></p>
+      <p id="workspace-materials"></p>
+    </div>
+    <ul id="findings"></ul>
+    <details id="probes">
+      <summary>继续核对两项渠道细节（选填）</summary>
+      <div id="probe-list"></div>
+    </details>
+    <div class="actions">
+      <button type="button" id="checklist">下载本机准备清单</button>
+      <a href="#assessment">返回调整答案</a>
+    </div>
+    <small>清单包含自评状态与补件建议，仅保存到本机。</small>
+    <div id="workspace-next" hidden>
+
+      <a class="workspace-action" href="../index.html#home">进入项目工作台</a>
+    </div>
+  </section>
+  <details class="panel" id="handoff">
+    <summary>了解 ServiceOS 综合评审</summary>
+    <label for="topic">选择想了解的方向</label>
+    <select id="topic">
+      <option value="">请选择</option>
+      <option value="management">综合管理与整改复评</option>
+      <option value="ai">AI 审计与质量控制</option>
+      <option value="delivery">试点与交付范围</option>
+    </select>
+    <p id="topic-detail" aria-live="polite"></p>
+    <p id="handoff-status">预约与产品链接将在接收方验证后提供。你可以继续完成当前体检。</p>
+    <a id="serviceos-link" target="_blank" rel="noopener noreferrer" hidden>前往 ServiceOS 产品介绍</a>
+  </details>
+  <section class="panel" id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">隐私与使用范围</h2>
+    <p>无需注册。答案在当前页面计算，刷新后清除。请勿提供客户、企业、原单或录音资料。试评适合准备度自查，不用于正式验收、行业比较或合规认定。</p>
+    <p>站点托管方可能处理常规连接日志。自愿打开 ServiceOS 时，仅发送固定来源标记，当前答案、所选主题和项目资料留在本页。</p>
+    <details>
+      <summary>本机试用计数</summary>
+      <p>默认关闭，不影响查看结果和使用链接。开启后仅在本标签页记录开始、有效完成、显示结果和主动跳转，每项最多一次。合成示例不计入。计数可下载，不自动上传。</p>
+      <p>四项均已选择，且至少一项为「已有准备」或「尚未具备」，提交后才算有效完成。仅统计此次开启后有效提交的结果所带来的跳转。关闭或清除即删除本页计数，重新开启不追记。</p>
+      <label class="check"><input id="counting" type="checkbox"> 同意记录本机匿名计数</label>
+      <p id="counting-status" aria-live="polite"></p>
+      <div class="actions"><button class="secondary" id="export" type="button" disabled>下载本机会话计数</button><button class="secondary" id="forget" type="button">清除本机会话计数</button></div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

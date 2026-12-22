@@ -1,0 +1,12 @@
+:root{
+  --brand-ink:#152441;
+  --brand-muted:#51647d;
+  --brand-canvas:#f3f6fb;
+  --brand-paper:#fff;
+  --brand-line:#d6e0ed;
+  --brand-navy:#101c34;
+  --brand-blue:#2856c8;
+  --brand-focus:#376bdd;
+  --brand-action-radius:8px;
+  --brand-font:"DM Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+}

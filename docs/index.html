@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CallCenter Ops 社区版。用四个问题核对呼入、外呼和线上服务评审准备度。查看合成示例，下载免费本机试评包。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>CallCenter Ops 社区版 · 呼叫中心评审准备度自查</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到主要内容</a>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="5" r="2.6"/><circle cx="12" cy="19" r="2.6"/><path d="M6 8v1q0 3 3 3h6q3 0 3-3V8m-6 4v4"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3H4c-1 0-2 .7-2 2 1 9 8 16 17 17 1.5 0 2-1 2-2v-3l-6-2-2 2c-3-1-5-4-6-6l2-2-2-6Z"/></symbol>
+ <symbol id="bubble" viewBox="0 0 24 24"><path d="M20 14a4 4 0 0 1-4 4h-6l-6 3V8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4Z"/><path d="M8 10h8m-8 4h4"/></symbol>
+ <symbol id="list" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8m-8 4h8m-8 4h4"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.5 11 2.5 2.5 5-5"/></symbol>
+</svg>
+<header><div class="wrap nav">
+ <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="36" height="36">CallCenter Ops<span>社区版</span></a>
+ <nav aria-label="主导航"><a href="#scenarios">场景示例</a><a href="#start">快速开始</a><a href="#questions">常见问题</a><a href="#join">参与共建</a></nav>
+ <a class="github" href="https://github.com/yiyibuguai/callcenter-ops-community"><svg><use href="#branch"/></svg>GitHub<svg><use href="#external"/></svg></a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap split">
+ <div class="copy">
+  <div class="version"><i></i>免费试评 <span>/</span> <code>v1.11.2-rc.1</code></div>
+  <h1>呼叫中心评审<br>从<span>四个问题</span>开始</h1>
+  <p>开会前，先弄清还缺哪些证据。选择角色和服务渠道，核对合同、报表、原单与风险，生成一份可带走的准备清单。</p>
+  <div class="actions"><a class="button primary" href="downloads/callcenter-ops-trial.zip" download><svg><use href="#download"/></svg>下载免费试评包</a>
+  <a class="button soft" href="#scenarios">查看场景示例<svg><use href="#arrow"/></svg></a></div>
+  <div class="note"><svg><use href="#shield"/></svg>无需注册 <i></i> 本机运行 <i></i> 答案不上传</div>
+ </div>
+ <div class="art" aria-hidden="true">
+  <div class="orbit"></div><div class="orbit outer"></div>
+  <div class="signal"></div>
+  <img class="headset" src="assets/headset.webp" width="1180" height="1180" fetchpriority="high" alt="">
+  <div class="tile incoming"><svg><use href="#phone"/><path d="M15 4v6h6m-6 0 6-6"/></svg></div>
+  <div class="tile message"><svg><use href="#bubble"/></svg></div>
+  <div class="tile verified"><svg><use href="#check"/></svg></div>
+ </div>
+</div></section>
+<section class="wrap section" id="scenarios">
+ <div class="section-title"><div><div class="eyebrow">场景示例</div><h2>你的队列，先查什么？</h2></div>
+ <div class="tabs" role="group" aria-label="切换合成示例">
+ <button aria-pressed="true" data-case="inbound">语音呼入</button><button aria-pressed="false" data-case="outbound">语音呼出</button><button aria-pressed="false" data-case="online">线上服务</button>
+ </div></div>
+ <div class="demo" aria-live="polite">
+ <article><div class="meta"><span id="role">BPO 甲方</span> · 合成示例</div>
+ <h3 id="prompt">高峰时段没进线，还是漏了报表？</h3>
+ <p id="story">对照服务日历和半小时进队报表，抽查一个显示零量的时段。在原始进队日志中核实是否确实没有来电。</p>
+ <p id="owner">甲方验收岗索取脱敏底表，另派复核岗独立重算并记录差异。</p>
+ <a class="textlink" id="sample" download href="downloads/inbound.txt"><svg><use href="#download"/></svg>下载呼入示例清单 · TXT</a></article>
+ <div class="paper"><div class="sheetname"><svg><use href="#list"/></svg>会前准备清单 <span>自评示例</span></div>
+ <dl><div><dt>合同目标与口径</dt><dd class="ready">已有准备</dd></div><div><dt id="measure">限时接听数据</dt><dd class="missing">缺少证据</dd></div>
+ <div><dt>原单独立复核</dt><dd>未知</dd></div><div><dt>风险处置与复检</dt><dd class="gap">尚未具备</dd></div></dl>
+ <p><b>优先行动</b>　登记风险、责任人及复检条件，核查合同红线。</p></div>
+ </div>
+</section>
+<section id="start" class="start"><div class="wrap section">
+ <div class="eyebrow">快速开始</div><h2>在你的电脑上试评</h2>
+ <div class="steps">
+ <article><span>01</span><h3>下载并解压</h3><p>获取 <a href="downloads/callcenter-ops-trial.zip" download>五文件试评包</a>，解压到空目录。打开该目录中的终端，确认已安装 Python 3。</p></article>
+ <article><span>02</span><h3>启动本机服务</h3><p>选好系统，复制下方命令并运行。试评期间保持终端开启，结束后按 Ctrl+C 停止。</p></article>
+ <article><span>03</span><h3>打开快速体检</h3><p>在同一台电脑的浏览器打开 <code>http://127.0.0.1:3000/</code>，点「查看合成示例」或开始自评。</p></article>
+ </div>
+ <div class="terminal">
+ <div class="bar"><div role="group" aria-label="操作系统"><button data-os="win" aria-pressed="true">Windows</button><button data-os="unix" aria-pressed="false">macOS / Linux</button></div><button id="copy">复制命令</button></div>
+ <code id="command">py -3 -m http.server 3000 --bind 127.0.0.1</code>
+ </div>
+ <div class="checksum"><a href="downloads/callcenter-ops-trial.zip.sha256" download>下载 SHA-256 校验文件</a><code>eb26e385718957f2162edb02c2e0c1ac64395afd9ec59f807ac50f32e90ae409</code></div>
+</div></section>
+<section id="questions" class="wrap section faq">
+ <div><div class="eyebrow">常见问题</div><h2>试评前须知</h2></div>
+ <div class="answers">
+ <details open><summary>可以用这张清单作合同验收吗？</summary><p>清单用于确认会前资料准备情况。正式验收还需独立核对合同版本、统计分母、原单和风险处理记录。</p></details>
+ <details><summary>谁适合试用？</summary><p>企业自营主管、BPO 甲方验收岗和乙方运营岗均可选择对应角色。三种渠道各有两项可选追问，未填完也可以查看建议。</p></details>
+ <details><summary>回答会发送到哪里？</summary><p>试评在本机处理答案，刷新即清空。自愿计数默认关闭，仅保存在当前标签页会话。清单保存在你的下载目录。访问社区主页和下载资源时，GitHub 可能记录网络请求。<a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement">了解 GitHub 隐私声明</a></p></details>
+ <details><summary>我可以先看效果再安装吗？</summary><p>可直接切换上方的三个场景，或<a href="assets/sample.png">查看实际试评结果截图</a>。本页提供合成示例，交互式自评请使用本地下载包。</p></details>
+ </div>
+</section>
+<section id="join"><div class="wrap join">
+ <div><h2>让下一次评审更好用</h2><p>欢迎反馈难懂的题目、遗漏的场景或操作问题。公开反馈只用虚构案例，切勿上传客户资料、原单、录音或内部截图。</p></div>
+ <a class="button" href="https://github.com/yiyibuguai/callcenter-ops-community/issues/new/choose">提交试用反馈 <svg><use href="#external"/></svg></a>
+</div></section>
+</main>
+<footer class="wrap"><span>CallCenter Ops　/　社区版</span><a href="https://github.com/yiyibuguai/callcenter-ops-community#readme">README 与许可</a><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

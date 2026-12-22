@@ -1,0 +1,55 @@
+name: 建议评审场景
+description: 用虚构案例说明一项业务边界或资料需求。
+title: "[场景] "
+body:
+  - type: markdown
+    attributes:
+      value: 此处公开可见。仅使用虚构场景，不要上传清单、截图、原单、录音、联系方式或其他敏感信息。安全问题请参见 SECURITY.md。
+  - type: input
+    id: version
+    attributes:
+      label: 试评版本
+      description: 见社区主页顶部或 README。
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 服务渠道
+      options:
+        - 语音呼入
+        - 语音呼出
+        - 线上服务
+        - 通用
+    validations:
+      required: true
+  - type: dropdown
+    id: perspective
+    attributes:
+      label: 评审角色
+      options:
+        - 企业自营
+        - BPO 甲方
+        - BPO 乙方
+        - 通用
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: 场景和核查目标
+      description: 说明口径、分子分母和时间边界，给出一个反例。
+    validations:
+      required: true
+  - type: textarea
+    id: effect
+    attributes:
+      label: 应如何判断，需准备哪些证据
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: 公开范围
+      options:
+        - label: 内容仅含合成示例，已检查并排除敏感资料。
+          required: true
