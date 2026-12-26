@@ -45,3 +45,19 @@ a{color:var(--brand-blue);overflow-wrap:anywhere}
 #probe-list p{margin:.3rem 0;color:var(--brand-muted)}
 #result .actions{align-items:center;margin-bottom:.4rem;gap:1rem}
 #result small{color:var(--brand-muted);font-size:.875rem}
+
+/* Fluent 2 · Web */
+header a,.check,summary,select,button{min-height:var(--ui-size-touch)}
+header a{display:inline-flex;align-items:center}
+summary{padding-block:var(--ui-space-100)}
+.intro,.panel{border-radius:var(--ui-radius-x-large)}
+.eyebrow{font-size:var(--ui-font-body1);line-height:var(--ui-line-body1)}
+h2{font-size:var(--ui-font-subtitle1);line-height:var(--ui-line-subtitle1)}
+:focus-visible{outline:var(--ui-size-20) solid var(--brand-focus);outline-offset:var(--ui-space-40)}
+.intro :focus-visible{outline-color:var(--brand-paper)}
+@media (max-width:640px){
+  main{margin-block:var(--ui-space-160);gap:var(--ui-space-120)}
+  header{padding-block:var(--ui-space-80)}
+  h1{font-size:var(--ui-font-title3);line-height:var(--ui-line-title3)}
+}
+button:disabled{opacity:1;color:var(--brand-muted);background:var(--brand-canvas);border-color:var(--brand-line)}

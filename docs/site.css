@@ -196,3 +196,30 @@ footer a{color:var(--dim)}
  .steps code{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button:hover{transform:none}}
+
+/* Fluent 2 · Web */
+:root {
+  --ui-size-20: 2px;
+  --ui-space-40: 4px;
+  --ui-space-80: 8px;
+  --ui-size-touch: 44px;
+  --ui-radius-large: 8px;
+  --ui-font-body1: 14px;
+  --ui-line-body1: 20px;
+  --ui-weight-semibold: 600;
+}
+.sheetname span{color:var(--dim);font-size:var(--ui-font-body1);line-height:var(--ui-line-body1)}
+.nav a,.tabs button,.bar button,.textlink,footer a,.checksum a,.steps a{
+  min-height:var(--ui-size-touch);min-width:var(--ui-size-touch)
+}
+nav a,footer a,.checksum a,.steps a{display:inline-flex;align-items:center}
+.tabs button,.bar button{border-radius:var(--ui-radius-large);font-weight:var(--ui-weight-semibold)}
+:focus-visible{outline:var(--ui-size-20) solid var(--blue);outline-offset:var(--ui-space-40)}
+.bar :focus-visible{outline-color:var(--white)}
+@media (max-width:640px){
+  .nav{gap:var(--ui-space-40);padding-block:var(--ui-space-80)}
+  nav{gap:var(--ui-space-40)}
+  nav a{font-size:var(--ui-font-body1);line-height:var(--ui-line-body1)}
+  .tabs button{padding-inline:var(--ui-space-80)}
+}
+.checksum code{font-size:var(--ui-font-body1);line-height:var(--ui-line-body1);overflow-wrap:anywhere}
