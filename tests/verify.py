@@ -9,7 +9,7 @@ docs = root / 'docs'
 downloads = docs / 'downloads'
 source = root / 'trial'
 version = (root / 'VERSION').read_text().strip()
-files = {'brand.css', 'settings.js', 'trial.css', 'trial.js', 'index.html'}
+files = {'tokens.css', 'settings.js', 'trial.css', 'trial.js', 'index.html'}
 package = downloads / 'callcenter-ops-trial.zip'
 digest = sha256(package.read_bytes()).hexdigest()
 
@@ -40,7 +40,12 @@ require('const hasProjectWorkspace = false;' in settings and 'const serviceosPro
         'Community trial must be standalone and unlinked')
 assets = {'headset.webp', 'sample.png', 'mark.svg', 'wave.svg'}
 samples = {'inbound': '语音呼入', 'outbound': '语音呼出', 'online': '线上服务'}
-allowed = {'.nojekyll', 'index.html', 'site.js', 'site.css'}
+allowed = {'.nojekyll', 'index.html', 'site.js', 'site.css', 'tokens.css'}
+# Both standalone and Pages must use the same unmodified Fluent 2 generated sheet.
+for base in (source, docs):
+    require(sha256((base/'tokens.css').read_bytes()).hexdigest() ==
+            '9798e86451441dd14914a4abaf6401068e8e6f683998ecac7cbb42e42d569311', 'Unexpected token stylesheet')
+    require('href="tokens.css"' in (base/'index.html').read_text(), 'Missing token stylesheet link')
 allowed.update('assets/' + name for name in assets)
 allowed.update('downloads/' + name for name in [package.name, package.name + '.sha256'])
 for channel, label in samples.items():

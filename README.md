@@ -40,7 +40,7 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 > 在试评包目录中运行。若 3000 端口已被使用，请将命令和浏览器地址中的端口改为同一个空闲端口。
 
-[校验文件](docs/downloads/callcenter-ops-trial.zip.sha256) 对应的 ZIP SHA-256 为 `312c8991245c856efdc4db8c39656ed954b5820a3218ea83ac2eb82194fc72e0`。Windows 可执行 `Get-FileHash .\callcenter-ops-trial.zip`，macOS 可执行 `shasum -a 256 callcenter-ops-trial.zip`，Linux 可执行 `sha256sum callcenter-ops-trial.zip`。
+[校验文件](docs/downloads/callcenter-ops-trial.zip.sha256) 对应的 ZIP SHA-256 为 `07e44a9121756f5031fc9dc948319d04772e4687c7ce2dbb2da929a0bd19ab95`。Windows 可执行 `Get-FileHash .\callcenter-ops-trial.zip`，macOS 可执行 `shasum -a 256 callcenter-ops-trial.zip`，Linux 可执行 `sha256sum callcenter-ops-trial.zip`。
 
 ## 做一次小型验收
 
