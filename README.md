@@ -6,7 +6,7 @@
 
 [![CallCenter Ops 社区版，呼叫中心评审从四个问题开始](.github/media/cover.webp)](https://yiyibuguai.github.io/callcenter-ops-community/)
 
-**v1.12.0**　·　中文界面　·　本机运行　·　无需注册
+**v1.12.1**　·　中文界面　·　本机运行　·　无需注册
 
 *An offline readiness check for contact center reviews. Pick a role and a channel, then export a practical pre-review checklist.*
 
@@ -41,6 +41,8 @@ python3 -m http.server 3000 --bind 127.0.0.1
 > 在试评包目录中运行。若 3000 端口已被使用，请将命令和浏览器地址中的端口改为同一个空闲端口。
 
 [校验文件](docs/downloads/callcenter-ops-trial.zip.sha256) 对应的 ZIP SHA-256 为 `07e44a9121756f5031fc9dc948319d04772e4687c7ce2dbb2da929a0bd19ab95`。Windows 可执行 `Get-FileHash .\callcenter-ops-trial.zip`，macOS 可执行 `shasum -a 256 callcenter-ops-trial.zip`，Linux 可执行 `sha256sum callcenter-ops-trial.zip`。
+
+也可在 [GitHub Releases](https://github.com/yiyibuguai/callcenter-ops-community/releases) 选择同一版本的 `callcenter-ops-trial.zip` 与 `callcenter-ops-trial.zip.sha256`。请在解压前核对摘要。若有差异，停止使用并重新下载。GitHub 自动生成的 Source code 包含完整社区源码，直接试评请选带有 `trial` 的 ZIP。
 
 ## 做一次小型验收
 

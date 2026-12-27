@@ -1,0 +1,121 @@
+name: Publish verified community files
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: 'Release ID (existing public release or approved draft with a published tag)'
+        required: true
+        type: string
+      verification_run:
+        description: 'Successful main run of verify.yml for the tagged commit'
+        required: true
+        type: string
+      trial_sha256:
+        description: 'Independently verified SHA-256 of the public five-file ZIP'
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: community-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'yiyibuguai/callcenter-ops-community' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      RUN_ID: ${{ inputs.verification_run }}
+      ZIP_SHA: ${{ inputs.trial_sha256 }}
+    steps:
+      # Never execute repository code with the release token.
+      - name: Confirm the release, verification run and both public files
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_ID" =~ ^[0-9]+$ && "$RUN_ID" =~ ^[0-9]+$ && "$ZIP_SHA" =~ ^[0-9a-f]{64}$ ]]
+          api="repos/$GITHUB_REPOSITORY"
+          release="$api/releases/$RELEASE_ID"
+          test "$(gh api "$api/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh api "$release" > release.json
+          tag=$(jq -er '.tag_name' release.json)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e --arg zip callcenter-ops-trial.zip '
+            .prerelease == false and .immutable != true and
+            all(.assets[]; .state == "uploaded" and (.name == $zip or .name == ($zip + ".sha256")))' release.json
+          source_sha=$(gh api "$api/git/ref/tags/$tag" --jq '.object | select(.type == "commit") | .sha')
+          [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]]
+          version=$(gh api "$api/contents/VERSION?ref=$source_sha" --jq .content | base64 -d)
+          test "$tag" = "v$version"
+          # Only this previously published release needs backfilling after main moved.
+          if [[ "$source_sha" != "$GITHUB_SHA" ]]; then
+            test "$RELEASE_ID" = 498960657
+            test "$tag" = v1.12.0
+            test "$source_sha" = 152a032cd1d71035668e2fe8bd9c69c5ece8af76
+            test "$ZIP_SHA" = 07e44a9121756f5031fc9dc948319d04772e4687c7ce2dbb2da929a0bd19ab95
+            jq -e '.draft == false' release.json
+          fi
+          gh api "$api/actions/runs/$RUN_ID" |
+            jq -e --arg sha "$source_sha" --arg repo "$GITHUB_REPOSITORY" '
+              .head_repository.full_name == $repo and .head_branch == "main" and .head_sha == $sha and
+              (.event == "push" or .event == "workflow_dispatch") and
+              .path == ".github/workflows/verify.yml" and .conclusion == "success"'
+          zip=callcenter-ops-trial.zip
+          for file in "$zip" "$zip.sha256"; do
+            gh api "$api/contents/docs/downloads/$file?ref=$source_sha" --jq .content | base64 -d > "$file"
+          done
+          printf '%s  %s\n' "$ZIP_SHA" "$zip" | cmp - "$zip.sha256"
+          sha256sum -c "$zip.sha256"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          echo "SOURCE_SHA=$source_sha" >> "$GITHUB_ENV"
+
+      - name: Upload only missing files and verify downloads before publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY"
+          release="$api/releases/$RELEASE_ID"
+          zip=callcenter-ops-trial.zip
+          files=("$zip" "$zip.sha256")
+          check_target() {
+            test "$(gh api "$api/commits/main" --jq .sha)" = "$GITHUB_SHA"
+            test "$(gh api "$api/git/ref/tags/$TAG" --jq '.object | select(.type == "commit") | .sha')" = "$SOURCE_SHA"
+            gh api "$release" | jq -e --arg tag "$TAG" --slurpfile original release.json '
+              .tag_name == $tag and .prerelease == false and .draft == $original[0].draft and .immutable != true'
+          }
+          compare_asset() {
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$1" --output - | cmp - "$1"
+          }
+          check_target
+          for file in "${files[@]}"; do
+            if jq -e --arg f "$file" 'any(.assets[]; .name == $f)' release.json >/dev/null; then
+              compare_asset "$file"
+            fi
+          done
+          for file in "${files[@]}"; do
+            if ! jq -e --arg f "$file" 'any(.assets[]; .name == $f)' release.json >/dev/null; then
+              gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
+              compare_asset "$file"
+            fi
+          done
+          check_target
+          gh api "$release" | jq -e --arg zip "$zip" '
+            ([.assets[] | select(.state == "uploaded") | .name] | sort) == [$zip, $zip + ".sha256"]'
+          if jq -e '.draft' release.json >/dev/null; then
+            gh api --method PATCH "$release" -F draft=false --silent
+          fi
+          gh api "$api/releases/tags/$TAG" |
+            jq -e --arg id "$RELEASE_ID" --arg zip "$zip" '
+              (.id|tostring) == $id and .draft == false and .prerelease == false and
+              ([.assets[] | select(.state == "uploaded") | .name] | sort) == [$zip, $zip + ".sha256"]'
+          for file in "${files[@]}"; do
+            curl --fail --silent --show-error --location --proto '=https' --max-time 45 \
+              "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$file" | cmp - "$file"
+          done
+          echo "Verified $TAG · $SOURCE_SHA · $ZIP_SHA" >> "$GITHUB_STEP_SUMMARY"
