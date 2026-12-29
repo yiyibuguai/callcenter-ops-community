@@ -6,7 +6,7 @@
 
 [![CallCenter Ops 社区版，呼叫中心评审从四个问题开始](.github/media/cover.webp)](https://yiyibuguai.github.io/callcenter-ops-community/)
 
-**v1.12.1**　·　中文界面　·　本机运行　·　无需注册
+**v1.13.0**　·　中文界面　·　本机运行　·　无需注册
 
 *An offline readiness check for contact center reviews. Pick a role and a channel, then export a practical pre-review checklist.*
 

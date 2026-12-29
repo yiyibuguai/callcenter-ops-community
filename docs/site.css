@@ -253,3 +253,20 @@ nav a,footer a,.checksum a,.steps a{display:inline-flex;align-items:center}
   .wrap{padding-inline:var(--ui-space-120)}
   .bar button{padding-inline:var(--ui-space-60)}
 }
+
+/* The desktop toolbar stays in reach while reading the example checklists. */
+@media screen and (min-width:1024px){
+  header{position:sticky;top:var(--ui-space-none);z-index:3;box-shadow:0 4px 16px #173f7812}
+  html{scroll-padding-top:var(--ui-space-560)}
+  main :is([id],button,a,summary),footer a{scroll-margin-top:var(--ui-space-320)}
+  @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    header{
+      background:linear-gradient(180deg,#ffffffad,#f9fcff 15%,#f0f7ff 85%,#edf8ff99),linear-gradient(115deg,#ffffffb3,#deedff99 56%,#d5edffbd);
+      -webkit-backdrop-filter:blur(var(--ui-size-160)) saturate(135%);
+      backdrop-filter:blur(var(--ui-size-160)) saturate(135%);
+    }
+  }
+}
+@media (prefers-reduced-transparency:reduce),(prefers-reduced-motion:reduce),(prefers-contrast:more),(forced-colors:active){
+  header{background:var(--white);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
